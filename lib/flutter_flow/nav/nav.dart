@@ -241,6 +241,10 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               'isLogin',
               ParamType.bool,
             ),
+            email: params.getParam(
+              'email',
+              ParamType.String,
+            ),
           ),
         ),
         FFRoute(

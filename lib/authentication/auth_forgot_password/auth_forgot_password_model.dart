@@ -1,4 +1,3 @@
-import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
 import 'auth_forgot_password_widget.dart' show AuthForgotPasswordWidget;
@@ -32,9 +31,6 @@ class AuthForgotPasswordModel
     }
     return null;
   }
-
-  // Stores action output result for [Firestore Query - Query a collection] action in ContinueButton widget.
-  UsersRecord? foundUser;
 
   @override
   void initState(BuildContext context) {

@@ -1,10 +1,7 @@
 import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/index.dart';
-import 'package:collection/collection.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -84,26 +81,7 @@ class _AuthForgotPasswordWidgetState extends State<AuthForgotPasswordWidget> {
                                   5.0, 5.0, 10.0, 5.0),
                               child: FFButtonWidget(
                                 onPressed: () async {
-                                  if (Navigator.of(context).canPop()) {
-                                    context.pop();
-                                  }
-                                  context.pushNamed(
-                                    AuthPasswordWidget.routeName,
-                                    queryParameters: {
-                                      'isLogin': serializeParam(
-                                        true,
-                                        ParamType.bool,
-                                      ),
-                                    }.withoutNulls,
-                                    extra: <String, dynamic>{
-                                      '__transition_info__': TransitionInfo(
-                                        hasTransition: true,
-                                        transitionType:
-                                            PageTransitionType.leftToRight,
-                                        duration: Duration(milliseconds: 250),
-                                      ),
-                                    },
-                                  );
+                                  context.safePop();
                                 },
                                 text: '',
                                 icon: Icon(
@@ -445,96 +423,23 @@ class _AuthForgotPasswordWidgetState extends State<AuthForgotPasswordWidget> {
                                             .validate()) {
                                       return;
                                     }
-                                    _model.foundUser =
-                                        await queryUsersRecordOnce(
-                                      queryBuilder: (usersRecord) =>
-                                          usersRecord.where(
-                                        'email',
-                                        isEqualTo: _model.emailAddress,
-                                      ),
-                                      singleRecord: true,
-                                    ).then((s) => s.firstOrNull);
-                                    await showDialog(
-                                      context: context,
-                                      builder: (alertDialogContext) {
-                                        return AlertDialog(
-                                          title: Text('xdxd'),
-                                          content: Text('xdxdx'),
-                                          actions: [
-                                            TextButton(
-                                              onPressed: () => Navigator.pop(
-                                                  alertDialogContext),
-                                              child: Text('Ok'),
-                                            ),
-                                          ],
-                                        );
-                                      },
-                                    );
-                                    if (_model.foundUser != null) {
-                                      if (_model.emailFieldTextController.text
-                                          .isEmpty) {
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(
-                                          SnackBar(
-                                            content: Text(
-                                              'Email required!',
-                                            ),
-                                          ),
-                                        );
-                                        return;
-                                      }
-                                      await authManager.resetPassword(
-                                        email: _model
-                                            .emailFieldTextController.text,
-                                        context: context,
-                                      );
-                                    } else {
+                                    if (_model.emailFieldTextController.text
+                                        .isEmpty) {
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(
                                         SnackBar(
                                           content: Text(
-                                            'We couldn\'t find an account associated with this email.',
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium
-                                                .override(
-                                                  font: GoogleFonts.readexPro(
-                                                    fontWeight:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontWeight,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .info,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
+                                            'Email required!',
                                           ),
-                                          duration:
-                                              Duration(milliseconds: 4000),
-                                          backgroundColor:
-                                              FlutterFlowTheme.of(context)
-                                                  .error,
                                         ),
                                       );
+                                      return;
                                     }
-
-                                    safeSetState(() {});
+                                    await authManager.resetPassword(
+                                      email:
+                                          _model.emailFieldTextController.text,
+                                      context: context,
+                                    );
                                   },
                                   text: 'Send Link',
                                   options: FFButtonOptions(

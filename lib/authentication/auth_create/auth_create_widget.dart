@@ -863,9 +863,10 @@ class _AuthCreateWidgetState extends State<AuthCreateWidget> {
                                         await UsersRecord.collection
                                             .doc(user.uid)
                                             .update(createUsersRecordData(
-                                              displayName: _model
-                                                  .displayNameTextController
-                                                  .text,
+                                              lastActiveTime:
+                                                  getCurrentTimestamp,
+                                              role: 'user',
+                                              profileCompleted: false,
                                             ));
 
                                         await authManager

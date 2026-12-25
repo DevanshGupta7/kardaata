@@ -1,3 +1,5 @@
+import '/auth/firebase_auth/auth_util.dart';
+import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -12,9 +14,11 @@ class AuthPasswordWidget extends StatefulWidget {
   const AuthPasswordWidget({
     super.key,
     required this.isLogin,
+    required this.email,
   });
 
   final bool? isLogin;
+  final String? email;
 
   static String routeName = 'auth_Password';
   static String routePath = '/auth_Password';
@@ -686,9 +690,20 @@ class _AuthPasswordWidgetState extends State<AuthPasswordWidget> {
                                       alignment: AlignmentDirectional(0.0, 0.0),
                                       child: FFButtonWidget(
                                         onPressed: () async {
-                                          context.goNamed(
-                                              AuthForgotPasswordWidget
-                                                  .routeName);
+                                          context.pushNamed(
+                                            AuthForgotPasswordWidget.routeName,
+                                            extra: <String, dynamic>{
+                                              '__transition_info__':
+                                                  TransitionInfo(
+                                                hasTransition: true,
+                                                transitionType:
+                                                    PageTransitionType
+                                                        .rightToLeft,
+                                                duration:
+                                                    Duration(milliseconds: 250),
+                                              ),
+                                            },
+                                          );
                                         },
                                         text: 'Forgot Password?',
                                         options: FFButtonOptions(
@@ -761,6 +776,46 @@ class _AuthPasswordWidgetState extends State<AuthPasswordWidget> {
                                                 .validate()) {
                                           return;
                                         }
+                                        GoRouter.of(context).prepareAuthEvent();
+                                        if (_model.passwordFieldTextController
+                                                .text !=
+                                            _model
+                                                .confirmPasswordFieldTextController
+                                                .text) {
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            SnackBar(
+                                              content: Text(
+                                                'Passwords don\'t match!',
+                                              ),
+                                            ),
+                                          );
+                                          return;
+                                        }
+
+                                        final user = await authManager
+                                            .createAccountWithEmail(
+                                          context,
+                                          widget.email!,
+                                          _model
+                                              .passwordFieldTextController.text,
+                                        );
+                                        if (user == null) {
+                                          return;
+                                        }
+
+                                        await UsersRecord.collection
+                                            .doc(user.uid)
+                                            .update(createUsersRecordData(
+                                              lastActiveTime:
+                                                  getCurrentTimestamp,
+                                              role: 'user',
+                                              profileCompleted: false,
+                                            ));
+
+                                        context.goNamedAuth(
+                                            HomePageWidget.routeName,
+                                            context.mounted);
                                       },
                                       text: 'Create Account',
                                       options: FFButtonOptions(
@@ -826,6 +881,22 @@ class _AuthPasswordWidgetState extends State<AuthPasswordWidget> {
                                                 .validate()) {
                                           return;
                                         }
+                                        GoRouter.of(context).prepareAuthEvent();
+
+                                        final user =
+                                            await authManager.signInWithEmail(
+                                          context,
+                                          widget.email!,
+                                          _model
+                                              .passwordFieldTextController.text,
+                                        );
+                                        if (user == null) {
+                                          return;
+                                        }
+
+                                        context.goNamedAuth(
+                                            HomePageWidget.routeName,
+                                            context.mounted);
                                       },
                                       text: 'Log in',
                                       options: FFButtonOptions(

@@ -391,6 +391,10 @@ class _AuthLoginAccountWidgetState extends State<AuthLoginAccountWidget> {
                                           true,
                                           ParamType.bool,
                                         ),
+                                        'email': serializeParam(
+                                          _model.emailFieldTextController.text,
+                                          ParamType.String,
+                                        ),
                                       }.withoutNulls,
                                       extra: <String, dynamic>{
                                         '__transition_info__': TransitionInfo(
